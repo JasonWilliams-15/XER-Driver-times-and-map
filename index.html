@@ -277,57 +277,59 @@
 <script>
 /* =========================================================
    ROSTER — edit this array to update your team.
-   gmt = fixed UTC offset in hours used for the live clock.
+   tz = IANA time zone; gmt and tzAbbr are worked out automatically from it
+   (so daylight saving changes are handled for you). The gmt/tzAbbr values
+   written here are only a fallback.
    region = na | eu | sa | au  (for the mini world map colour)
    ========================================================= */
 const DRIVERS = [
-  {name:"Mike Bennett", place:"Ottawa, Ontario", country:"Canada", flag:"🇨🇦", tzAbbr:"EDT", gmt:-4, region:"na", lat:45.4, lon:-75.7},
-  {name:"Matt Hullman", place:"Billings, Montana", country:"USA", flag:"🇺🇸", tzAbbr:"MDT", gmt:-6, region:"na", lat:45.8, lon:-108.5},
-  {name:"Scott Joines", place:"California", country:"USA", flag:"🇺🇸", tzAbbr:"PDT", gmt:-7, region:"na", lat:36.8, lon:-119.4},
-  {name:"Marcos Gabriel Tissera", place:"Mar del Plata, Buenos Aires", country:"Argentina", flag:"🇦🇷", tzAbbr:"ART", gmt:-3, region:"sa", lat:-38.0, lon:-57.55},
-  {name:"Jason Williams", place:"Newbury, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:51.4, lon:-1.32},
-  {name:"David Rolleston", place:"Glasgow, Scotland", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:55.86, lon:-4.25},
-  {name:"Jay J Blaze", place:"Darlington, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:54.52, lon:-1.55},
-  {name:"Borge Bernes", place:"Bergen, Norway", country:"Norway", flag:"🇳🇴", tzAbbr:"CEST", gmt:2, region:"eu", lat:60.4, lon:5.3},
-  {name:"Ben Clemson", place:"Salamander Bay, NSW", country:"Australia", flag:"🇦🇺", tzAbbr:"AEST", gmt:10, region:"au", lat:-32.72, lon:152.05},
-  {name:"Dean Yates", place:"Albury, NSW", country:"Australia", flag:"🇦🇺", tzAbbr:"AEST", gmt:10, region:"au", lat:-36.08, lon:146.92},
-  {name:"Christof Garasi", place:"Hilden, Germany", country:"Germany", flag:"🇩🇪", tzAbbr:"CEST", gmt:2, region:"eu", lat:51.17, lon:6.93},
-  {name:"Archie Lans", place:"Amsterdam, Netherlands", country:"Netherlands", flag:"🇬🇧", tzAbbr:"CEST", gmt:2, region:"eu", lat:52.37, lon:4.90},
-  {name:"Jaco Boshoff", place:"London, England", country:"United Kingdom", flag:"🇿🇦", tzAbbr:"BST", gmt:1, region:"eu", lat:51.51, lon:-0.13},
-  {name:"Fabricio Silva", place:"Tokyo, Japan", country:"Japan", flag:"🇯🇵", tzAbbr:"JST", gmt:9, region:"as", lat:35.68, lon:139.69},
-  {name:"Richard Swiderski", place:"Michigan", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:44.31, lon:-85.60},
-  {name:"Kevin Lawrence", place:"Texas", country:"USA", flag:"🇺🇸", tzAbbr:"CDT", gmt:-5, region:"na", lat:31.0, lon:-99.9},
-  {name:"Ryan de Haas", place:"The Hague, Netherlands", country:"Netherlands", flag:"🇳🇱", tzAbbr:"CEST", gmt:2, region:"eu", lat:52.08, lon:4.31},
-  {name:"Andrew Oxtoby", place:"East Yorkshire, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:53.85, lon:-0.42},
-  {name:"Karl Schmid", place:"Vienna, Austria", country:"Austria", flag:"🇦🇹", tzAbbr:"CEST", gmt:2, region:"eu", lat:48.21, lon:16.37},
-  {name:"Nicolai Christensen", place:"Copenhagen, Denmark", country:"Denmark", flag:"🇩🇰", tzAbbr:"CEST", gmt:2, region:"eu", lat:55.68, lon:12.57},
-  {name:"Hyunsoo Lee", place:"Clemson, South Carolina", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:34.68, lon:-82.84},
-  {name:"Kyle Smith", place:"Chicago, Illinois", country:"USA", flag:"🇺🇸", tzAbbr:"CDT", gmt:-5, region:"na", lat:41.88, lon:-87.63},
-  {name:"Joseph Ciao", place:"Detroit, Michigan", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.33, lon:-83.05},
-  {name:"Zsolt Tordai", place:"Burnley, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:53.79, lon:-2.24},
-  {name:"Jamal Kiani", place:"Hartford, Connecticut", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:41.76, lon:-72.69},
-  {name:"Laith Kakish", place:"Malden, Massachusetts", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.43, lon:-71.07},
-  {name:"Kuzey Firat", place:"Istanbul, Turkey", country:"Turkey", flag:"🇹🇷", tzAbbr:"TRT", gmt:3, region:"eu", lat:41.01, lon:28.98},
-  {name:"Dalton Mobley", place:"Albuquerque, New Mexico", country:"USA", flag:"🇺🇸", tzAbbr:"MDT", gmt:-6, region:"na", lat:35.08, lon:-106.65},
-  {name:"Jackson Lowry", place:"Atlanta, Georgia", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:33.88, lon:-84.25},
-  {name:"Scott Craggs", place:"Basingstoke, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:51.27, lon:-1.09},
-  {name:"Simone Lucchesi", place:"Follonica, Italy", country:"Italy", flag:"🇮🇹", tzAbbr:"CEST", gmt:2, region:"eu", lat:42.92, lon:10.76},
-  {name:"Dylan Ackart", place:"New York State", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.9, lon:-75.5},
-  {name:"Andrew MacMurray", place:"Boston, Massachusetts", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.33, lon:-71.1},
-  {name:"Felipe Cabargas", place:"Copenhagen, Denmark", country:"Denmark", flag:"🇩🇰", tzAbbr:"CEST", gmt:2, region:"eu", lat:55.64, lon:12.62},
-  {name:"Michael Zarucki", place:"Jersey City, New Jersey", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:40.73, lon:-74.08},
-  {name:"Maximiliano Bosich", place:"Buenos Aires, Argentina", country:"Argentina", flag:"🇦🇷", tzAbbr:"ART", gmt:-3, region:"sa", lat:-34.6, lon:-58.38},
-  {name:"Mark Eisenberg", place:"Detroit, Michigan", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.4, lon:-83.15},
-  {name:"Zack Hilder", place:"Brisbane, Queensland", country:"Australia", flag:"🇦🇺", tzAbbr:"AEST", gmt:10, region:"au", lat:-27.47, lon:153.03},
-  {name:"Mendes Charly", place:"Lausanne, Switzerland", country:"Switzerland", flag:"🇨🇭", tzAbbr:"CEST", gmt:2, region:"eu", lat:46.52, lon:6.63},
-  {name:"Ryan Mansa", place:"Connecticut", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:41.5, lon:-72.9},
-  {name:"Keith Rich", place:"Verona, Italy", country:"Italy", flag:"🇮🇹", tzAbbr:"CEST", gmt:2, region:"eu", lat:45.44, lon:10.99},
-  {name:"Sam Oosterlynck", place:"Brussels, Belgium", country:"Belgium", flag:"🇧🇪", tzAbbr:"CEST", gmt:2, region:"eu", lat:50.85, lon:4.35},
-  {name:"Robert Kirkum", place:"Seattle, Washington", country:"USA", flag:"🇺🇸", tzAbbr:"PDT", gmt:-7, region:"na", lat:47.61, lon:-122.33},
-  {name:"Tanner Marty", place:"Carnation, Washington", country:"USA", flag:"🇺🇸", tzAbbr:"PDT", gmt:-7, region:"na", lat:47.65, lon:-121.91},
-  {name:"Ivan Bosnic", place:"Bern, Switzerland", country:"Switzerland", flag:"🇨🇭", tzAbbr:"CEST", gmt:2, region:"eu", lat:46.95, lon:7.45},
-  {name:"Justin Seter", place:"Atlanta, Georgia", country:"USA", flag:"🇺🇸", tzAbbr:"EDT", gmt:-4, region:"na", lat:33.75, lon:-84.39},
-  {name:"James Bramall", place:"Morecombe, England", country:"United Kingdom", flag:"🇬🇧", tzAbbr:"BST", gmt:1, region:"eu", lat:54.07, lon:-2.87},
+  {name:"Mike Bennett", place:"Ottawa, Ontario", country:"Canada", flag:"🇨🇦", tz:"America/Toronto", tzAbbr:"EDT", gmt:-4, region:"na", lat:45.4, lon:-75.7},
+  {name:"Matt Hullman", place:"Billings, Montana", country:"USA", flag:"🇺🇸", tz:"America/Denver", tzAbbr:"MDT", gmt:-6, region:"na", lat:45.8, lon:-108.5},
+  {name:"Scott Joines", place:"California", country:"USA", flag:"🇺🇸", tz:"America/Los_Angeles", tzAbbr:"PDT", gmt:-7, region:"na", lat:36.8, lon:-119.4},
+  {name:"Marcos Gabriel Tissera", place:"Mar del Plata, Buenos Aires", country:"Argentina", flag:"🇦🇷", tz:"America/Argentina/Buenos_Aires", tzAbbr:"ART", gmt:-3, region:"sa", lat:-38.0, lon:-57.55},
+  {name:"Jason Williams", place:"Newbury, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:51.4, lon:-1.32},
+  {name:"David Rolleston", place:"Glasgow, Scotland", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:55.86, lon:-4.25},
+  {name:"Jay J Blaze", place:"Darlington, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:54.52, lon:-1.55},
+  {name:"Borge Bernes", place:"Bergen, Norway", country:"Norway", flag:"🇳🇴", tz:"Europe/Oslo", tzAbbr:"CEST", gmt:2, region:"eu", lat:60.4, lon:5.3},
+  {name:"Ben Clemson", place:"Salamander Bay, NSW", country:"Australia", flag:"🇦🇺", tz:"Australia/Sydney", tzAbbr:"AEST", gmt:10, region:"au", lat:-32.72, lon:152.05},
+  {name:"Dean Yates", place:"Albury, NSW", country:"Australia", flag:"🇦🇺", tz:"Australia/Sydney", tzAbbr:"AEST", gmt:10, region:"au", lat:-36.08, lon:146.92},
+  {name:"Christof Garasi", place:"Hilden, Germany", country:"Germany", flag:"🇩🇪", tz:"Europe/Berlin", tzAbbr:"CEST", gmt:2, region:"eu", lat:51.17, lon:6.93},
+  {name:"Archie Lans", place:"Amsterdam, Netherlands", country:"Netherlands", flag:"🇬🇧", tz:"Europe/Amsterdam", tzAbbr:"CEST", gmt:2, region:"eu", lat:52.37, lon:4.90},
+  {name:"Jaco Boshoff", place:"London, England", country:"United Kingdom", flag:"🇿🇦", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:51.51, lon:-0.13},
+  {name:"Fabricio Silva", place:"Tokyo, Japan", country:"Japan", flag:"🇯🇵", tz:"Asia/Tokyo", tzAbbr:"JST", gmt:9, region:"as", lat:35.68, lon:139.69},
+  {name:"Richard Swiderski", place:"Michigan", country:"USA", flag:"🇺🇸", tz:"America/Detroit", tzAbbr:"EDT", gmt:-4, region:"na", lat:44.31, lon:-85.60},
+  {name:"Kevin Lawrence", place:"Texas", country:"USA", flag:"🇺🇸", tz:"America/Chicago", tzAbbr:"CDT", gmt:-5, region:"na", lat:31.0, lon:-99.9},
+  {name:"Ryan de Haas", place:"The Hague, Netherlands", country:"Netherlands", flag:"🇳🇱", tz:"Europe/Amsterdam", tzAbbr:"CEST", gmt:2, region:"eu", lat:52.08, lon:4.31},
+  {name:"Andrew Oxtoby", place:"East Yorkshire, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:53.85, lon:-0.42},
+  {name:"Karl Schmid", place:"Vienna, Austria", country:"Austria", flag:"🇦🇹", tz:"Europe/Vienna", tzAbbr:"CEST", gmt:2, region:"eu", lat:48.21, lon:16.37},
+  {name:"Nicolai Christensen", place:"Copenhagen, Denmark", country:"Denmark", flag:"🇩🇰", tz:"Europe/Copenhagen", tzAbbr:"CEST", gmt:2, region:"eu", lat:55.68, lon:12.57},
+  {name:"Hyunsoo Lee", place:"Clemson, South Carolina", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:34.68, lon:-82.84},
+  {name:"Kyle Smith", place:"Chicago, Illinois", country:"USA", flag:"🇺🇸", tz:"America/Chicago", tzAbbr:"CDT", gmt:-5, region:"na", lat:41.88, lon:-87.63},
+  {name:"Joseph Ciao", place:"Detroit, Michigan", country:"USA", flag:"🇺🇸", tz:"America/Detroit", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.33, lon:-83.05},
+  {name:"Zsolt Tordai", place:"Burnley, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:53.79, lon:-2.24},
+  {name:"Jamal Kiani", place:"Hartford, Connecticut", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:41.76, lon:-72.69},
+  {name:"Laith Kakish", place:"Malden, Massachusetts", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.43, lon:-71.07},
+  {name:"Kuzey Firat", place:"Istanbul, Turkey", country:"Turkey", flag:"🇹🇷", tz:"Europe/Istanbul", tzAbbr:"TRT", gmt:3, region:"eu", lat:41.01, lon:28.98},
+  {name:"Dalton Mobley", place:"Albuquerque, New Mexico", country:"USA", flag:"🇺🇸", tz:"America/Denver", tzAbbr:"MDT", gmt:-6, region:"na", lat:35.08, lon:-106.65},
+  {name:"Jackson Lowry", place:"Atlanta, Georgia", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:33.88, lon:-84.25},
+  {name:"Scott Craggs", place:"Basingstoke, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:51.27, lon:-1.09},
+  {name:"Simone Lucchesi", place:"Follonica, Italy", country:"Italy", flag:"🇮🇹", tz:"Europe/Rome", tzAbbr:"CEST", gmt:2, region:"eu", lat:42.92, lon:10.76},
+  {name:"Dylan Ackart", place:"New York State", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.9, lon:-75.5},
+  {name:"Andrew MacMurray", place:"Boston, Massachusetts", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.33, lon:-71.1},
+  {name:"Felipe Cabargas", place:"Copenhagen, Denmark", country:"Denmark", flag:"🇩🇰", tz:"Europe/Copenhagen", tzAbbr:"CEST", gmt:2, region:"eu", lat:55.64, lon:12.62},
+  {name:"Michael Zarucki", place:"Jersey City, New Jersey", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:40.73, lon:-74.08},
+  {name:"Maximiliano Bosich", place:"Buenos Aires, Argentina", country:"Argentina", flag:"🇦🇷", tz:"America/Argentina/Buenos_Aires", tzAbbr:"ART", gmt:-3, region:"sa", lat:-34.6, lon:-58.38},
+  {name:"Mark Eisenberg", place:"Detroit, Michigan", country:"USA", flag:"🇺🇸", tz:"America/Detroit", tzAbbr:"EDT", gmt:-4, region:"na", lat:42.4, lon:-83.15},
+  {name:"Zack Hilder", place:"Brisbane, Queensland", country:"Australia", flag:"🇦🇺", tz:"Australia/Brisbane", tzAbbr:"AEST", gmt:10, region:"au", lat:-27.47, lon:153.03},
+  {name:"Mendes Charly", place:"Lausanne, Switzerland", country:"Switzerland", flag:"🇨🇭", tz:"Europe/Zurich", tzAbbr:"CEST", gmt:2, region:"eu", lat:46.52, lon:6.63},
+  {name:"Ryan Mansa", place:"Connecticut", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:41.5, lon:-72.9},
+  {name:"Keith Rich", place:"Verona, Italy", country:"Italy", flag:"🇮🇹", tz:"Europe/Rome", tzAbbr:"CEST", gmt:2, region:"eu", lat:45.44, lon:10.99},
+  {name:"Sam Oosterlynck", place:"Brussels, Belgium", country:"Belgium", flag:"🇧🇪", tz:"Europe/Brussels", tzAbbr:"CEST", gmt:2, region:"eu", lat:50.85, lon:4.35},
+  {name:"Robert Kirkum", place:"Seattle, Washington", country:"USA", flag:"🇺🇸", tz:"America/Los_Angeles", tzAbbr:"PDT", gmt:-7, region:"na", lat:47.61, lon:-122.33},
+  {name:"Tanner Marty", place:"Carnation, Washington", country:"USA", flag:"🇺🇸", tz:"America/Los_Angeles", tzAbbr:"PDT", gmt:-7, region:"na", lat:47.65, lon:-121.91},
+  {name:"Ivan Bosnic", place:"Bern, Switzerland", country:"Switzerland", flag:"🇨🇭", tz:"Europe/Zurich", tzAbbr:"CEST", gmt:2, region:"eu", lat:46.95, lon:7.45},
+  {name:"Justin Seter", place:"Atlanta, Georgia", country:"USA", flag:"🇺🇸", tz:"America/New_York", tzAbbr:"EDT", gmt:-4, region:"na", lat:33.75, lon:-84.39},
+  {name:"James Bramall", place:"Morecombe, England", country:"United Kingdom", flag:"🇬🇧", tz:"Europe/London", tzAbbr:"BST", gmt:1, region:"eu", lat:54.07, lon:-2.87},
 ];
 
 const REGION_COLOR = {na:"#d8342a", eu:"#2e6fef", sa:"#f4c430", au:"#2fae66", as:"#c14fd6"};
@@ -349,6 +351,36 @@ const COUNTRY_FLAG = {
    evening 19:00–23:00 / 05:00–06:00 local
    night   23:00–05:00 local
 -------------------------------------- */
+/* ---- daylight-saving-aware zone info ---- */
+const TZ_ABBR = {
+  "America/Toronto":["EST","EDT"], "America/New_York":["EST","EDT"], "America/Detroit":["EST","EDT"],
+  "America/Chicago":["CST","CDT"], "America/Denver":["MST","MDT"], "America/Los_Angeles":["PST","PDT"],
+  "America/Argentina/Buenos_Aires":["ART","ART"], "Europe/London":["GMT","BST"],
+  "Europe/Istanbul":["TRT","TRT"], "Asia/Tokyo":["JST","JST"],
+  "Australia/Sydney":["AEST","AEDT"], "Australia/Brisbane":["AEST","AEST"]
+};
+function tzOffsetHours(tz, date){
+  const parts = new Intl.DateTimeFormat("en-US",{timeZone:tz, hourCycle:"h23",
+    year:"numeric", month:"numeric", day:"numeric", hour:"numeric", minute:"numeric", second:"numeric"}).formatToParts(date);
+  const o = {}; parts.forEach(p=>{ o[p.type]=p.value; });
+  const asUTC = Date.UTC(o.year, o.month-1, o.day, o.hour, o.minute, o.second);
+  return (asUTC - Math.floor(date.getTime()/1000)*1000)/3600000;
+}
+function refreshZones(){
+  const now = new Date(), y = now.getUTCFullYear();
+  DRIVERS.forEach(d=>{
+    if(!d.tz) return;
+    try{
+      const off = tzOffsetHours(d.tz, now);
+      const std = Math.min(tzOffsetHours(d.tz, new Date(Date.UTC(y,0,1))),
+                           tzOffsetHours(d.tz, new Date(Date.UTC(y,6,1))));
+      d.gmt = off;
+      const ab = TZ_ABBR[d.tz] || (d.tz.indexOf("Europe/")===0 ? ["CET","CEST"] : null);
+      if(ab) d.tzAbbr = off>std ? ab[1] : ab[0];
+    }catch(err){ /* keep fallback values */ }
+  });
+}
+
 function localNow(gmt){
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset()*60000;
@@ -362,6 +394,7 @@ function timeOfDay(gmt){
 }
 
 function buildBoard(){
+  refreshZones();
   const body = document.getElementById("boardBody");
   // fixed order, west to east by UTC offset — stable, doesn't imply availability
   const ordered = DRIVERS.map((d,i)=>({...d, idx:i, r:timeOfDay(d.gmt)}))
